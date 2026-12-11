@@ -1,0 +1,8 @@
+{
+  "APP": { "NAME": "pamlite" },
+  "LOGIN": {
+    "FIELD_HEADER_USERNAME": "Nutzername",
+    "FIELD_HEADER_PASSWORD": "Passwort",
+    "ACTION_LOGIN": "Anmelden"
+  }
+}
