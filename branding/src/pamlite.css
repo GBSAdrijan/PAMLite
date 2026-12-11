@@ -1,0 +1,634 @@
+/* pamlite – Branding für Apache Guacamole (v4) */
+
+/* =====================================================================
+   Anmeldeseite
+   ===================================================================== */
+
+.login-ui {
+  background: #ffffff !important;
+  font-family: "Open Sans", "Segoe UI", Arial, sans-serif !important;
+  color: #222222;
+}
+.login-ui .login-dialog,
+.login-ui .login-dialog form,
+.login-ui .login-dialog .login-fields {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.login-ui .login-dialog {
+  width: 100% !important;
+  max-width: 22rem !important;
+}
+.login-ui .login-dialog .logo {
+  background-image: url('app/ext/pamlite-branding/images/logo.png') !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  width: 17rem !important;
+  height: 5.5rem !important;
+  max-width: 100%;
+  margin: 0 auto 3.5rem auto !important;
+}
+.login-ui .login-dialog .version {
+  display: none !important;
+}
+.login-ui .login-fields .labeled-field {
+  position: relative !important;
+  width: 15rem !important;
+  height: 2.6rem !important;
+  margin: 0 auto 1.8rem auto !important;
+  padding: 0 !important;
+}
+.login-ui .login-fields .labeled-field .form-field,
+.login-ui .login-fields .labeled-field .form-field > * {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.login-ui .login-fields .labeled-field input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 2.6rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-bottom: 3px solid #2dc75c !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  text-align: center !important;
+  font-family: inherit !important;
+  font-size: 1.25rem !important;
+  line-height: 2.4rem !important;
+  color: #222222 !important;
+}
+.login-ui .login-fields .labeled-field input:focus {
+  border-bottom-color: #1c5e20 !important;
+}
+.login-ui .login-fields .labeled-field .field-header {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 2.4rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-size: 1.25rem !important;
+  line-height: 2.4rem !important;
+  color: #222222 !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  z-index: 1;
+}
+.login-ui .login-fields .labeled-field:focus-within .field-header,
+.login-ui .login-fields .labeled-field:not(.empty) .field-header {
+  visibility: hidden !important;
+}
+.login-ui .login-dialog .buttons {
+  text-align: center !important;
+  margin-top: 2.2rem !important;
+  padding: 0 !important;
+}
+.login-ui .login-dialog .buttons input[type="submit"] {
+  display: block !important;
+  width: 15rem !important;
+  margin: 0 auto !important;
+  padding: 0.65rem 0 !important;
+  background: #1c5e20 !important;
+  border: none !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.login-ui .login-dialog .buttons input[type="submit"]:hover {
+  background: #419b44 !important;
+}
+.login-ui.initial .login-dialog .buttons input.continue-login,
+.login-ui.continuation .login-dialog .buttons input.login {
+  display: none !important;
+}
+.login-ui.error p.login-error {
+  color: #c62828 !important;
+  text-align: center !important;
+}
+/* =====================================================================
+   Nach dem Login – pamlite Design v8
+   ===================================================================== */
+:root {
+  --pl-900:#0b2410; --pl-800:#123a18; --pl-700:#1c5e20; --pl-600:#2a7a31;
+  --pl-500:#419b44; --pl-400:#2dc75c; --pl-100:#e6f6ea; --pl-50:#f3faf5;
+  --pl-bg:#f4f6f5; --pl-card:#ffffff; --pl-text:#122016; --pl-muted:#64746a;
+  --pl-line:#e3e9e5;
+  --pl-shadow:0 1px 2px rgba(10,30,15,.05),0 8px 24px rgba(10,30,15,.07);
+  --pl-shadow-lg:0 2px 6px rgba(10,30,15,.06),0 22px 48px rgba(10,40,18,.16);
+  --pl-font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+@keyframes pl-rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+.login-ui { z-index:10000 !important; }
+
+/* ---------- Grundfläche mit dunkelgrünem Kopfbereich ---------- */
+body {
+  background:
+    radial-gradient(700px 320px at 88% -60px, rgba(45,199,92,.35), transparent 70%),
+    radial-gradient(600px 300px at 10% 0, rgba(65,155,68,.25), transparent 70%),
+    linear-gradient(160deg, var(--pl-900) 0%, var(--pl-800) 45%, var(--pl-700) 100%) top / 100% 330px no-repeat,
+    var(--pl-bg) !important;
+  color: var(--pl-text) !important;
+  font-family: var(--pl-font) !important;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Titel im Kopfbereich */
+body::before {
+  content: "Privileged Access Gateway";
+  display: block;
+  padding: 108px 2.75rem 8px 2.75rem;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.5;
+}
+/* Logo-Plakette oben links */
+body::after {
+  content: "";
+  position: absolute;
+  top: 22px; left: 2.75rem;
+  width: 148px; height: 46px;
+  border-radius: 12px;
+  background: #ffffff url('app/ext/pamlite-branding/images/logo.png') no-repeat center / auto 26px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  z-index: 5;
+}
+
+/* Nicht in der RDP-Sitzung anzeigen */
+body:has(.client-view), body:has(guac-client) { background: #000 !important; }
+body:has(.client-view)::before, body:has(guac-client)::before,
+body:has(.client-view)::after,  body:has(guac-client)::after { display: none !important; }
+
+/* ---------- Benutzermenü oben rechts (Glas-Optik) ---------- */
+body:not(:has(.client-view)):not(:has(guac-client)) .header .user-menu {
+  position: absolute !important; top: 24px; right: 2.75rem; z-index: 6;
+}
+body:not(:has(.client-view)):not(:has(guac-client)) .user-menu .menu-dropdown {
+  background-color: rgba(255,255,255,.10) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 999px !important;
+  backdrop-filter: blur(10px);
+  box-shadow: none !important;
+  transition: background-color .15s ease;
+}
+body:not(:has(.client-view)):not(:has(guac-client)) .user-menu .menu-dropdown:hover {
+  background-color: rgba(255,255,255,.20) !important;
+}
+body:not(:has(.client-view)):not(:has(guac-client)) .user-menu .menu-dropdown .menu-title {
+  color: #ffffff !important; font-weight: 600 !important;
+  padding: .55em 2.3em .55em 2.5em !important;
+}
+.menu-dropdown .menu-contents {
+  margin-top: 10px !important;
+  background-color: #fff !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--pl-shadow-lg) !important;
+  overflow: hidden; padding: 6px !important;
+}
+.menu-dropdown .menu-contents li a {
+  color: var(--pl-text) !important; border-radius: 9px;
+  padding: .6em 1em .6em 2.7em !important;
+  background-position: .85em center !important;
+}
+.menu-dropdown .menu-contents li a:hover {
+  background-color: var(--pl-100) !important; color: var(--pl-700) !important;
+}
+
+/* ---------- Abschnitts-Überschriften ---------- */
+.header {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  padding: 1.75rem 2.75rem .9rem 2.75rem !important;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header h2 {
+  margin: 0 !important; color: rgba(255,255,255,.75) !important;
+  font-size: .8rem !important; font-weight: 700 !important;
+  text-transform: uppercase !important; letter-spacing: .14em !important;
+}
+/* Überschriften unterhalb des Kopfbereichs dunkel */
+.recent-connections + .header h2,
+.page-list ~ .header h2,
+.settings .header h2 {
+  color: var(--pl-muted) !important;
+}
+
+/* ---------- Suchfeld ---------- */
+.filter input, input.search-string {
+  min-width: 18rem;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 12px !important;
+  padding: .7em 1em .7em 2.4em !important;
+  background-color: var(--pl-card) !important; color: var(--pl-text) !important;
+  box-shadow: var(--pl-shadow) !important;
+  outline: none !important; font: inherit !important; font-size: .95rem !important;
+}
+.filter input:focus, input.search-string:focus {
+  border-color: var(--pl-400) !important;
+  box-shadow: 0 0 0 4px rgba(45,199,92,.18) !important;
+}
+
+/* ---------- Zuletzt verwendet: grosse Karten ---------- */
+.recent-connections {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: .25rem 2.75rem 1rem 2.75rem !important;
+  border: none !important; text-align: left !important;
+}
+.recent-connections .connection {
+  display: flex !important; flex-direction: column;
+  width: auto !important; margin: 0 !important; padding: 10px !important;
+  background-color: var(--pl-card) !important;
+  border: 1px solid rgba(255,255,255,.6) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--pl-shadow-lg) !important;
+  transition: transform .2s ease, box-shadow .2s ease;
+  animation: pl-rise .35s ease both;
+  cursor: pointer;
+}
+.recent-connections .connection:nth-child(2) { animation-delay: .05s; }
+.recent-connections .connection:nth-child(3) { animation-delay: .10s; }
+.recent-connections .connection:nth-child(4) { animation-delay: .15s; }
+.recent-connections .connection:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 2px var(--pl-400), var(--pl-shadow-lg) !important;
+}
+.recent-connections .connection .thumbnail {
+  position: relative;
+  width: 100% !important; height: auto !important; aspect-ratio: 16 / 10;
+  margin: 0 !important; padding: 0 !important;
+  display: block !important;
+  border-radius: 14px; overflow: hidden;
+  background-color: #0d1a11 !important;
+}
+.recent-connections .connection .thumbnail img,
+.recent-connections .connection .thumbnail canvas {
+  display: block; width: 100% !important; height: 100% !important;
+  object-fit: cover; border: none !important; box-shadow: none !important;
+  transition: transform .35s ease;
+}
+.recent-connections .connection:hover .thumbnail img,
+.recent-connections .connection:hover .thumbnail canvas { transform: scale(1.04); }
+.recent-connections .connection .caption {
+  display: flex !important; align-items: center; justify-content: space-between;
+  padding: .9rem .5rem .35rem .5rem !important; text-align: left !important;
+}
+.recent-connections .connection .caption .name {
+  color: var(--pl-text) !important; font-size: 1.05rem !important; font-weight: 650 !important;
+}
+.recent-connections .connection .caption::after {
+  content: "Öffnen";
+  font-size: .78rem; font-weight: 700;
+  color: var(--pl-700); background: var(--pl-100);
+  padding: .35em .8em; border-radius: 999px;
+  transition: background .15s ease, color .15s ease;
+}
+.recent-connections .connection:hover .caption::after { background: var(--pl-700); color: #fff; }
+
+/* ---------- Alle Verbindungen: Kachel-Raster ---------- */
+.all-connections { padding: .25rem 2.75rem 3.5rem 2.75rem !important; border: none !important; }
+/* Die ganze Kachel ist die Karte (inkl. Zusatzinfo «In Benutzung …») */
+.all-connections .list-item {
+  display: inline-block !important; vertical-align: top;
+  width: 300px; max-width: 100%; box-sizing: border-box;
+  margin: 0 1rem 1rem 0 !important;
+  padding: 1rem 1.1rem !important;
+  background-color: var(--pl-card) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--pl-shadow) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  animation: pl-rise .35s ease both;
+  cursor: pointer;
+}
+.all-connections .list-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(45,199,92,.7) !important;
+  box-shadow: var(--pl-shadow-lg) !important;
+}
+/* Innere Elemente neutral */
+.all-connections .list-item .caption,
+.all-connections .list-item .caption > *,
+.all-connections .list-item .connection {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  margin: 0 !important; padding: 0 !important;
+}
+/* Icon und Name nebeneinander – egal wie tief verschachtelt */
+.all-connections .list-item :has(> .icon) {
+  display: flex !important; flex-wrap: wrap; align-items: center; column-gap: .9rem; row-gap: 0;
+  text-decoration: none !important;
+}
+.all-connections .list-item .icon {
+  flex: 0 0 46px;
+  width: 46px !important; height: 46px !important; margin: 0 !important;
+  border-radius: 12px;
+  background-color: var(--pl-100) !important;
+  background-position: center !important; background-size: 22px 22px !important;
+  background-repeat: no-repeat !important;
+}
+.all-connections .list-item .name {
+  display: flex !important; flex-direction: column;
+  flex: 1 1 0; min-width: 0;
+  color: var(--pl-text) !important; font-size: 1rem !important; font-weight: 650 !important;
+  line-height: 1.3; margin: 0 !important;
+  white-space: normal;
+}
+.all-connections .list-item .name::after {
+  content: "Klicken zum Verbinden";
+  font-size: .8rem; font-weight: 400; color: var(--pl-muted);
+  margin-top: .1rem;
+}
+.all-connections .list-item:hover .name::after { content: "Jetzt verbinden →"; color: var(--pl-600); }
+
+/* Zusatzinfo «In Benutzung durch … Benutzer» unter dem Namen */
+.all-connections .list-item .caption ~ *,
+.all-connections .list-item .connection ~ *,
+.all-connections .list-item .name ~ * {
+  flex-basis: 100%;
+  display: block;
+  margin: .35rem 0 0 calc(46px + .9rem) !important;
+  font-size: .8rem !important; font-style: normal !important; font-weight: 600 !important;
+  color: var(--pl-600) !important;
+}
+.all-connections .list-item .caption ~ .ng-hide,
+.all-connections .list-item .connection ~ .ng-hide,
+.all-connections .list-item .name ~ .ng-hide { display: none !important; }
+
+/* ---------- Schaltflächen ---------- */
+button, a.button, input[type="submit"], input[type="button"] {
+  background-color: var(--pl-700) !important; color: #fff !important;
+  border: none !important; border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(10,30,15,.15), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  font-family: inherit !important; font-weight: 600 !important;
+  padding: .6em 1.25em !important; cursor: pointer;
+  transition: background-color .12s ease, transform .12s ease;
+}
+button:hover, a.button:hover, input[type="submit"]:hover, input[type="button"]:hover {
+  background-color: var(--pl-600) !important;
+}
+button:active, a.button:active, input[type="submit"]:active { transform: translateY(1px); }
+button.danger, a.button.danger, input[type="submit"].danger { background-color: #c62828 !important; }
+button.danger:hover, a.button.danger:hover { background-color: #e53935 !important; }
+button:disabled, input[type="submit"]:disabled { background-color: #a9b8ad !important; cursor: default; }
+.login-ui .login-dialog .buttons input[type="submit"] { background-color: #1c5e20 !important; border-radius: 8px !important; }
+.login-ui .login-dialog .buttons input[type="submit"]:hover { background-color: #419b44 !important; }
+
+/* ---------- Einstellungen ---------- */
+.page-list { padding: 0 2.75rem !important; }
+.page-list ul {
+  display: inline-flex !important; gap: 4px; flex-wrap: wrap;
+  padding: 5px !important; margin: 0 0 1.5rem 0 !important;
+  background-color: rgba(255,255,255,.12) !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: 14px !important;
+  backdrop-filter: blur(10px);
+}
+.page-list li { list-style: none; }
+.page-list li a {
+  display: block; color: rgba(255,255,255,.85) !important;
+  background-color: transparent !important; border: none !important;
+  border-radius: 10px !important; padding: .6em 1.1em !important;
+  font-weight: 600 !important; text-decoration: none !important;
+  transition: background-color .12s ease, color .12s ease;
+}
+.page-list li a:hover { background-color: rgba(255,255,255,.12) !important; color: #fff !important; }
+.page-list li a.current { background-color: #fff !important; color: var(--pl-700) !important; }
+
+.settings, .manage-connection, .manage-user, .manage-user-group {
+  margin: 0 2.75rem 3rem 2.75rem !important;
+  padding: 1.5rem 1.75rem !important;
+  background-color: var(--pl-card) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--pl-shadow-lg) !important;
+  animation: pl-rise .3s ease both;
+}
+table.sorted {
+  width: 100%;
+  background-color: var(--pl-card) !important; border: 1px solid var(--pl-line) !important;
+  border-radius: 14px !important; border-collapse: separate !important;
+  border-spacing: 0 !important; overflow: hidden;
+}
+table.sorted th {
+  background-color: var(--pl-50) !important; color: var(--pl-muted) !important;
+  font-size: .75rem !important; font-weight: 700 !important;
+  text-transform: uppercase; letter-spacing: .08em;
+  border: none !important; border-bottom: 1px solid var(--pl-line) !important;
+  padding: .85em 1.1em !important; text-align: left;
+}
+table.sorted td {
+  border: none !important; border-top: 1px solid var(--pl-line) !important;
+  padding: .8em 1.1em !important;
+}
+table.sorted tr:first-child td { border-top: none !important; }
+table.sorted tbody tr { transition: background-color .1s ease; }
+table.sorted tbody tr:hover td { background-color: var(--pl-50) !important; }
+
+.form-field input[type="text"], .form-field input[type="password"],
+.form-field input[type="number"], .form-field input[type="email"],
+.form-field select, .form-field textarea {
+  border: 1px solid var(--pl-line); border-radius: 10px;
+  padding: .5em .8em; background-color: var(--pl-card); color: var(--pl-text); font-family: inherit;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: var(--pl-400); box-shadow: 0 0 0 4px rgba(45,199,92,.16); outline: none;
+}
+.form .caption, .form-group > .caption {
+  color: var(--pl-700) !important; font-weight: 700 !important;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--pl-500); }
+a { color: var(--pl-700); }
+a:hover { color: var(--pl-500); }
+
+/* ---------- Dialoge ---------- */
+.notification {
+  border: none !important; border-radius: 18px !important; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(10,30,15,.30) !important;
+}
+.notification .title-bar { background-color: var(--pl-700) !important; color: #fff !important; }
+
+/* ---------- Scrollbalken ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #c5d3c9; border-radius: 10px; border: 2px solid var(--pl-bg); }
+::-webkit-scrollbar-thumb:hover { background: #a3b8aa; }
+
+/* ---------- Kleine Bildschirme ---------- */
+@media (max-width: 700px) {
+  body::before { font-size: 1.4rem; padding: 96px 1.25rem 8px 1.25rem; }
+  body::after { left: 1.25rem; }
+  .header, .recent-connections, .all-connections, .page-list { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  .all-connections .list-item { width: 100%; margin-right: 0 !important; }
+  body:not(:has(.client-view)):not(:has(guac-client)) .header .user-menu { right: 1.25rem; }
+}
+
+/* =====================================================================
+   pamlite v8 – Zusatzfunktionen
+   ===================================================================== */
+
+/* ---------- Rechtlicher Hinweis auf der Anmeldeseite ---------- */
+.login-ui .login-dialog::after {
+  content: "\1F512\00A0 Nur für berechtigte Personen. Alle Zugriffe werden protokolliert und Sitzungen aufgezeichnet.";
+  display: block;
+  max-width: 19rem;
+  margin: 2.75rem auto 0 auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid #e3e9e5;
+  color: #6b7a6b;
+  font-size: .78rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ---------- MFA-Seite (Code-Eingabe und QR-Code) ---------- */
+.login-ui.continuation .login-dialog { max-width: 27rem !important; }
+.login-ui.continuation .login-dialog .logo {
+  height: 4rem !important; margin-bottom: 1.75rem !important;
+}
+.login-ui.continuation .login-fields::before {
+  content: "Zwei-Faktor-Anmeldung";
+  display: block; text-align: center;
+  margin: 0 0 1.25rem 0;
+  color: #17231a; font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em;
+}
+.login-ui.continuation .login-fields .labeled-field {
+  height: auto !important; width: 100% !important; max-width: 24rem !important;
+}
+.login-ui.continuation .login-fields .labeled-field .field-header {
+  position: static !important; height: auto !important;
+  line-height: 1.4 !important; margin: 0 0 .6rem 0 !important;
+  font-size: .72rem !important; font-weight: 700 !important;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: #6b7a6b !important; visibility: visible !important;
+}
+.login-ui.continuation .login-fields .labeled-field input {
+  display: block !important; width: 12rem !important; margin: .4rem auto 0 auto !important;
+  font-size: 1.4rem !important; font-weight: 700 !important;
+  letter-spacing: .35em !important; text-indent: .35em;
+}
+.totp-enroll, .totp-enroll p {
+  text-align: center !important; color: #4f5f54 !important;
+  font-size: .88rem !important; line-height: 1.55 !important;
+}
+.totp-enroll p { margin: .25rem 0 1rem 0 !important; }
+.totp-qr-code {
+  display: block !important; width: max-content;
+  margin: .25rem auto 1rem auto !important; padding: 14px !important;
+  background: #ffffff !important;
+  border: 1px solid #e3e9e5 !important; border-radius: 20px !important;
+  box-shadow: 0 0 0 6px rgba(45,199,92,.10), 0 12px 30px rgba(16,40,20,.12) !important;
+}
+.totp-qr-code img, img.totp-qr-code {
+  display: block; width: 190px !important; height: 190px !important;
+  image-rendering: pixelated;
+}
+img.totp-qr-code { padding: 12px !important; box-sizing: content-box; }
+.totp-details-header, .totp-details-toggle, .totp-show-details, .totp-hide-details {
+  font-size: .8rem !important; font-weight: 600; color: #2a7a31 !important; cursor: pointer;
+}
+.totp-details {
+  margin: .5rem auto 1rem auto !important; font-size: .76rem !important;
+  border-collapse: collapse; background: #f6faf7; border-radius: 10px; overflow: hidden;
+}
+.totp-details th { text-align: right; padding: .3rem .7rem; color: #6b7a6b; font-weight: 600; }
+.totp-details td {
+  text-align: left; padding: .3rem .7rem; word-break: break-all;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* ---------- Gruppen in «Alle Verbindungen» ---------- */
+.all-connections .list-item.pl-group {
+  display: block !important; width: auto !important;
+  margin: 0 0 1.75rem 0 !important; padding: 0 !important;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  animation: none; cursor: default; transform: none !important;
+}
+.all-connections .list-item.pl-group:hover { transform: none !important; box-shadow: none !important; }
+.all-connections .list-item.pl-group .caption ~ :has(.list-item),
+.all-connections .list-item.pl-group .connection ~ :has(.list-item) {
+  margin: 1rem 0 0 0 !important; font: inherit !important; color: inherit !important;
+  flex-basis: auto;
+}
+.all-connections .list-item.pl-group .name::after { display: none; }
+.all-connections .list-item.pl-group .list-item:not(.pl-group) .name::after { display: block; }
+.all-connections .list-item.pl-group > * > :has(> .icon) .name,
+.all-connections .list-item.pl-group > :has(> .icon) .name {
+  font-size: 1.05rem !important;
+}
+
+/* ---------- Laufende Sitzung ---------- */
+body.pl-client { background: #000 !important; }
+body.pl-client::before, body.pl-client::after { display: none !important; }
+
+/* =====================================================================
+   Dark Mode – folgt automatisch der Einstellung des Betriebssystems
+   ===================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pl-bg:#0c1310; --pl-card:#141e18; --pl-text:#e4ede6; --pl-muted:#91a297;
+    --pl-line:#233029; --pl-100:#1b3022; --pl-50:#17231b;
+    --pl-shadow:0 1px 2px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.35);
+    --pl-shadow-lg:0 2px 6px rgba(0,0,0,.5),0 22px 48px rgba(0,0,0,.55);
+  }
+  html, body { color-scheme: dark; }
+  body {
+    background:
+      radial-gradient(700px 320px at 88% -60px, rgba(45,199,92,.22), transparent 70%),
+      radial-gradient(600px 300px at 10% 0, rgba(65,155,68,.16), transparent 70%),
+      linear-gradient(160deg, #06150a 0%, #0c2611 45%, #123c18 100%) top / 100% 330px no-repeat,
+      var(--pl-bg) !important;
+  }
+  .settings, .manage-connection, .manage-user, .manage-user-group,
+  .settings *, .manage-connection *, .manage-user *, .manage-user-group * {
+    border-color: var(--pl-line);
+  }
+  .settings, .manage-connection, .manage-user, .manage-user-group { color: var(--pl-text) !important; }
+  .all-connections .list-item .icon { background-color: #cfe9d6 !important; }
+  .notification { background-color: var(--pl-card) !important; color: var(--pl-text) !important; }
+  .recent-connections .connection { border-color: var(--pl-line) !important; }
+  .recent-connections .connection .caption::after { background: #1b3022; color: #7ee39c; }
+  .recent-connections .connection:hover .caption::after { background: #2dc75c; color: #06150a; }
+  .all-connections .list-item .caption ~ *,
+  .all-connections .list-item .connection ~ *,
+  .all-connections .list-item .name ~ * { color: #7ee39c !important; }
+  .all-connections .list-item:hover .name::after { color: #7ee39c; }
+  .page-list li a.current { color: #0c2611 !important; }
+  a { color: #7ee39c; }
+
+  /* Anmeldeseite dunkel */
+  .login-ui { background: #0c1310 !important; color: #e4ede6 !important; }
+  .login-ui .login-dialog .logo {
+    box-sizing: content-box !important;
+    width: 13rem !important; height: 3.6rem !important;
+    padding: .9rem 1.4rem !important;
+    background-color: #ffffff !important;
+    background-origin: content-box !important;
+    border-radius: 16px !important;
+  }
+  .login-ui .login-fields .labeled-field input,
+  .login-ui .login-fields .labeled-field .field-header { color: #e4ede6 !important; }
+  .login-ui .login-fields .labeled-field input:focus { border-bottom-color: #7ee39c !important; }
+  .login-ui .login-dialog::after { border-top-color: #233029; color: #91a297; }
+  .login-ui.continuation .login-fields::before { color: #e4ede6; }
+  .login-ui.continuation .login-fields .labeled-field .field-header { color: #91a297 !important; }
+  .totp-enroll, .totp-enroll p { color: #b9c7bd !important; }
+  .totp-details { background: #17231b; }
+  .totp-details td { color: #e4ede6; }
+}

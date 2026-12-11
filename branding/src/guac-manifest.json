@@ -1,0 +1,13 @@
+{
+  "guacamoleVersion": "1.6.0",
+  "name": "pamlite Branding",
+  "namespace": "pamlite-branding",
+  "css": [ "pamlite.css" ],
+  "js": [ "pamlite.js" ],
+  "translations": [ "translations/de.json", "translations/en.json" ],
+  "resources": {
+    "images/logo.png": "image/png",
+    "images/favicon.png": "image/png",
+    "images/favicon-192.png": "image/png"
+  }
+}
